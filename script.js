@@ -58,6 +58,7 @@ btn.addEventListener("click", async (evt) => {
     let response = await fetch(ratesApi);
     // console.log(response);
     let data = await response.json();
+    console.log(data);
     // console.log(data.rates[fromCurrency.value]);
     let ans;
     
