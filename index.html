@@ -1,20 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Currency Converter</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 </head>
+
 <body>
     <div class="container">
         <!--<img src="background.jpg">-->
         <h2>Currency Converter</h2>
+        <div id="title">Real-time global exchange rates</div>
         <form>
+            <p>Enter Amount: </p>
             <div class="amount">
-                <p>Enter Amount: </p>
                 <input type="number" value="100">
+                <span id="lebal">USD</span>
             </div>
             <div class="dropdown">
                 <div class="from">
@@ -22,22 +32,33 @@
                     <div class="select-dropdown">
                         <img src="https://flagsapi.com/US/flat/64.png">
                         <select name="from"></select>
+                        <p class="currency-names">United States Dollar</p>
                     </div>
                 </div>
-                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                <button id="revers-btn"><i class="fa-solid fa-arrow-right-arrow-left"></i></button>
                 <div class="to">
                     <p>To: </p>
                     <div class="select-dropdown">
                         <img src="https://flagsapi.com/IN/flat/64.png">
                         <select name="to"></select>
+                        <p class="currency-names">Indian Rupee</p>
                     </div>
                 </div>
             </div>
-            <div class="msg">1USD = 93INR</div>
-            <button>Get Exchange Rate</button>
+            <div id="result">
+                <!-- <div class="msg">1USD = 93INR</div> -->
+                <!-- <div class="msg"></div> -->
+                <span id="msg1">1USD = </span><b><span id="msg2"> 93INR</span></b>
+                <div id="date-container"><i class="fa-regular fa-clock"></i><span id="date"></span></div>
+            </div>
+
+            <button id="submit"><i class="fa-solid fa-arrow-right-arrow-left"></i> Get Exchange Rate</button>
+            <hr>
+            <div id="rate">1USD = 93INR</div>
         </form>
     </div>
     <script src="codes.js"></script>
     <script src="script.js"></script>
 </body>
+
 </html>
