@@ -10,6 +10,29 @@ const reversBtn = document.querySelector("#revers-btn");
 const rate = document.querySelector("#rate");
 const lebal = document.querySelector("#lebal");
 
+function fitResultAmount() {
+    const box = document.querySelector("#result");
+    if (!box || !msg2) return;
+
+    const digits = msg2.innerText.replace(/\D/g, "").length;
+
+    // Step down base size by digit count first
+    let sizePx = 2;
+    if (digits > 15) sizePx = 1.2;
+    else if (digits > 12) sizePx = 1.4;
+    else if (digits > 9) sizePx = 1.6;
+    else if (digits > 6) sizePx = 1.8;
+
+    msg2.style.fontSize = `${sizePx}rem`;
+
+    // Safety check: keep shrinking if it still overflows #result width
+    const maxWidth = box.clientWidth - 24;
+    while (msg2.scrollWidth > maxWidth && sizePx > 12) {
+        sizePx -= 0.1;
+        msg2.style.fontSize = `${sizePx}rem`;
+    }
+}
+
 let ratesApi = "https://open-rates.currencyfreaks.com/rates";
 
 let inr;
@@ -21,6 +44,7 @@ let inr;
     msg2.innerText = ` ${inr} INR`;
     date.innerText = `Updated on: ${data.date}`;
     rate.innerText = `1 USD = ${inr} INR`;
+    fitResultAmount();
 })();
 
 for(let select of dropdown) {
@@ -119,5 +143,7 @@ btn.addEventListener("click", async (evt) => {
     msg1.innerText = `${amtval} ${fromCurrency.value} =`;
     msg2.innerText = ` ${Math.round(ans * 1e6) / 1e6} ${toCurrency.value}`;
     rate.innerText = `1 ${fromCurrency.value} = ${ans/amtval} ${toCurrency.value}`;
+    fitResultAmount();
 });
 
+window.addEventListener("resize", fitResultAmount);
