@@ -1,41 +1,42 @@
 # 💱 Currency Converter
 
-A simple, interactive currency converter built with HTML, CSS, and JavaScript. Enter an amount, pick two currencies, and get the converted value using exchange-rate data from the CurrencyFreaks API.
+A lightweight currency converter built with plain HTML, CSS, and JavaScript. Enter an amount, pick two currencies, and get the converted value using live exchange rates. No frameworks, no build step, and no API key.
 
 ## Features
 
-- **Currency conversion:** convert an amount between supported currencies.
-- **Multiple currencies:** choose from a wide range of currency codes.
-- **Country flags:** shows the flag for each selected currency.
-- **Currency names:** shows the full name of the selected currency.
-- **Swap currencies:** switch the source and target currencies in one click.
-- **Exchange rate:** displays the calculated conversion rate.
-- **Last updated:** shows the date of the fetched exchange-rate data.
-- **Responsive design:** layout adjusts for smaller screens.
+- **157 currencies:** every currency in `codes.js` is available in both dropdowns, defaulting to **USD → INR**.
+- **Country flags:** the flag updates whenever you change a currency.
+- **Full currency names:** the selected currency's name (for example, *United States Dollar*) appears under each dropdown.
+- **Swap button:** exchanges the From and To currencies, including their flags and names, with a 360° spin animation.
+- **Live rates:** rates are fetched from the CurrencyFreaks API when the page loads and again on every conversion.
+- **Rate summary:** shows the converted result, the per-unit rate (`1 USD = … INR`), and the date of the rate data.
+- **Auto-fitting result:** the result text shrinks as the number gets longer so it stays inside the result box.
+- **Input handling:** an empty amount or a value below 1 is reset to `1`.
+- **Responsive layout:** a media query scales the card down for tablets and phones.
 
 ## Technologies Used
 
 | Technology | Purpose |
 | --- | --- |
-| HTML5 | Application structure |
-| CSS3 | Styling, Flexbox, and responsive layout |
-| JavaScript (ES6+) | Application logic and DOM manipulation |
-| Fetch API | Fetching exchange-rate data |
-| Async/Await | Handling asynchronous operations |
-| CurrencyFreaks API | Exchange-rate data |
-| FlagsAPI | Country flags |
-| Font Awesome | Icons |
-| Google Fonts (Inter) | Typography |
+| HTML5 | Page structure and form |
+| CSS3 | Flexbox layout, gradients, transitions, responsive styles |
+| JavaScript (ES6+) | DOM manipulation and conversion logic |
+| Fetch API + async/await | Requesting exchange-rate data |
+| [CurrencyFreaks API](https://open-rates.currencyfreaks.com/rates) | Exchange rates |
+| [FlagsAPI](https://flagsapi.com) | Country flag images |
+| [Font Awesome](https://fontawesome.com) | Swap and clock icons |
+| [Google Fonts (Inter)](https://fonts.google.com/specimen/Inter) | Typography |
 
 ## Project Structure
 
 ```
 currencyConverter/
-├── index.html    # Main HTML structure
-├── style.css     # Application styling
-├── script.js     # Currency conversion functionality
-├── codes.js      # Currency and country code mappings
-└── README.md     # Project documentation
+├── index.html        # Page markup: amount input, dropdowns, result box
+├── style.css         # Styling, animations, and responsive rules
+├── script.js         # Fetching rates, conversion logic, swap, flags
+├── codes.js          # countryList (currency → country code) and countryNames (currency → full name)
+├── background.jpg    # Page background image
+└── README.md         # Project documentation
 ```
 
 ## How to Run Locally
@@ -54,21 +55,36 @@ currencyConverter/
 
 3. Open `index.html` in your browser, or use the **Live Server** extension in VS Code.
 
-4. Enter an amount, select the currencies, and click **Get Exchange Rate**.
+4. Enter an amount, choose the currencies, and click **Get Exchange Rate**.
 
-## APIs Used
+An internet connection is required for rates, flags, icons, and fonts.
 
-### CurrencyFreaks API
+## How It Works
 
-Provides the exchange-rate data used for conversion.
+1. On load, `script.js` fills both dropdowns from `countryList` in `codes.js` and fetches the latest rates from the API.
+2. The API returns every rate relative to USD, so the conversion depends on the currency pair:
+
+   | Case | Formula |
+   | --- | --- |
+   | Same currency | `amount` |
+   | From USD | `rates[to] × amount` |
+   | To USD | `(1 ÷ rates[from]) × amount` |
+   | Any other pair | `(rates[to] ÷ rates[from]) × amount` |
+
+3. Changing a dropdown looks up the matching country code and name to update the flag and label.
+4. The result is rounded to 6 decimal places, and the font size is adjusted to fit the result box.
+
+## API Reference
+
+**CurrencyFreaks (exchange rates)**
 
 ```
-https://open-rates.currencyfreaks.com/rates
+GET https://open-rates.currencyfreaks.com/rates
 ```
 
-### FlagsAPI
+The response contains a `date` field and a `rates` object keyed by currency code, with values relative to USD.
 
-Provides country flags based on the country code linked to each currency.
+**FlagsAPI (flag images)**
 
 ```
 https://flagsapi.com/{COUNTRY_CODE}/flat/64.png
@@ -76,11 +92,13 @@ https://flagsapi.com/{COUNTRY_CODE}/flat/64.png
 
 ## Future Improvements
 
-- [ ] Better error handling for API and network failures
-- [ ] Loading indicators while fetching exchange rates
-- [ ] Improved currency search and selection
-- [ ] Result formatting that follows each currency's conventions
-- [ ] More detailed currency information
+- [ ] Handle API and network errors with a visible message
+- [ ] Show a loading indicator while rates are fetching
+- [ ] Allow amounts below 1, such as `0.5`
+- [ ] Cache rates instead of fetching on every click
+- [ ] Add a searchable currency picker
+- [ ] Format results with thousands separators and currency symbols
+- [ ] Show more detail for each currency
 
 ## Author
 
