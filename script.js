@@ -1,8 +1,14 @@
 const dropdown = document.querySelectorAll(".dropdown select");
-const btn = document.querySelector("form button");
+const btn = document.querySelector("#submit");
 const fromCurrency = document.querySelector(".from select");
 const toCurrency = document.querySelector(".to select");
-const msg = document.querySelector(".msg");
+// const msg = document.querySelector(".msg");
+const msg1 = document.querySelector("#msg1");
+const msg2 = document.querySelector("#msg2");
+const date = document.querySelector("#date");
+const reversBtn = document.querySelector("#revers-btn");
+const rate = document.querySelector("#rate");
+const lebal = document.querySelector("#lebal");
 
 let ratesApi = "https://open-rates.currencyfreaks.com/rates";
 
@@ -11,8 +17,10 @@ let inr;
     let response = await fetch(ratesApi);
     let data = await response.json();
     inr = data.rates.INR;
-    msg.innerText = `1USD = ${inr}INR`;
-    // console.log(inr);
+    msg1.innerText = "1 USD =";
+    msg2.innerText = ` ${inr} INR`;
+    date.innerText = `Updated on: ${data.date}`;
+    rate.innerText = `1 USD = ${inr} INR`;
 })();
 
 for(let select of dropdown) {
@@ -20,6 +28,7 @@ for(let select of dropdown) {
         let newOption = document.createElement("option");
         newOption.innerText = currencyCode;
         newOption.value = currencyCode;
+        
         if(select.name === "from" && currencyCode === "USD") {
             newOption.selected = "selected";
         } 
@@ -32,21 +41,52 @@ for(let select of dropdown) {
         updateFlag(evt.target);
     });
 }
-
  
 const updateFlag = (element) => {
     let currCode = element.value;
     let countryCode = countryList[currCode];
     let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
     let image = element.parentElement.querySelector("img");
+    let name = element.parentElement.querySelector(".currency-names");
+    if(element.name === "from") {
+        lebal.innerText = currCode;
+    }
+    name.innerText = countryNames[currCode];
     image.src = newSrc;
 };
 
+reversBtn.addEventListener("click", (evt) => {
+    evt.preventDefault();
+    reversBtn.classList.remove("is-rotating");
+    void reversBtn.offsetWidth; // forces browser reflow so the animation replays
+    reversBtn.classList.add("is-rotating");
+    let tempSrc = fromCurrency.parentElement.querySelector("img").src;
+    fromCurrency.parentElement.querySelector("img").src = toCurrency.parentElement.querySelector("img").src;
+    toCurrency.parentElement.querySelector("img").src = tempSrc;
+
+    let tempName = fromCurrency.parentElement.querySelector("p").innerText;
+    fromCurrency.parentElement.querySelector("p").innerText = toCurrency.parentElement.querySelector("p").innerText;
+    toCurrency.parentElement.querySelector("p").innerText = tempName;
+
+    let tempValue = fromCurrency.value;
+    fromCurrency.value = toCurrency.value;
+    toCurrency.value = tempValue;
+    lebal.innerText = fromCurrency.value;
+});
+
+reversBtn.addEventListener("transitionend", (e) => {
+  if (e.propertyName === "transform") {
+    reversBtn.style.transition = "none";
+    reversBtn.classList.remove("is-rotating");
+    void reversBtn.offsetWidth;
+    reversBtn.style.transition = "";
+  }
+});
 
 
 btn.addEventListener("click", async (evt) => {
     evt.preventDefault();
-
+    
     let amount = document.querySelector(".amount input");
     let amtval = amount.value;
     if(amtval === "" || amtval < 1) {
@@ -58,7 +98,7 @@ btn.addEventListener("click", async (evt) => {
     let response = await fetch(ratesApi);
     // console.log(response);
     let data = await response.json();
-    console.log(data);
+    date.innerText = `Updated on: ${data.date}`;
     // console.log(data.rates[fromCurrency.value]);
     let ans;
     
@@ -75,7 +115,9 @@ btn.addEventListener("click", async (evt) => {
         ans = (data.rates[toCurrency.value] / data.rates[fromCurrency.value]) * amtval;
     }
 
-    let finalAns = `${amtval}${fromCurrency.value} = ${ans}${toCurrency.value}`;
-    msg.innerText = finalAns;
+    // let finalAns = `${amtval} ${fromCurrency.value} = ${ans} ${toCurrency.value}`;
+    msg1.innerText = `${amtval} ${fromCurrency.value} =`;
+    msg2.innerText = ` ${Math.round(ans * 1e10) / 1e10} ${toCurrency.value}`;
+    rate.innerText = `1 ${fromCurrency.value} = ${ans/amtval} ${toCurrency.value}`;
 });
 
