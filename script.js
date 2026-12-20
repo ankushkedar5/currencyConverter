@@ -117,7 +117,7 @@ btn.addEventListener("click", async (evt) => {
 
     // let finalAns = `${amtval} ${fromCurrency.value} = ${ans} ${toCurrency.value}`;
     msg1.innerText = `${amtval} ${fromCurrency.value} =`;
-    msg2.innerText = ` ${Math.round(ans * 1e10) / 1e10} ${toCurrency.value}`;
+    msg2.innerText = ` ${Math.round(ans * 1e6) / 1e6} ${toCurrency.value}`;
     rate.innerText = `1 ${fromCurrency.value} = ${ans/amtval} ${toCurrency.value}`;
 });
 
